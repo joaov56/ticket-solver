@@ -151,7 +151,7 @@ Start by exploring the repo structure, then locate the relevant code and identif
 
 const ANALYSIS_MARKER = "---ANALYSIS---";
 
-function parseAnalysis(fullText: string): AnalysisResult {
+export function parseAnalysis(fullText: string): AnalysisResult {
   const markerIndex = fullText.lastIndexOf(ANALYSIS_MARKER);
 
   if (markerIndex === -1) {

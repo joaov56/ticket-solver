@@ -82,10 +82,7 @@ async function processTicket(
   log.info({ key }, "Ticket processed successfully");
 }
 
-/**
- * Converts Jira's description (Atlassian Document Format or plain string) to plain text.
- */
-function descriptionToText(description: unknown): string {
+export function descriptionToText(description: unknown): string {
   if (!description) return "";
   if (typeof description === "string") return description;
   if (typeof description === "object") {
@@ -112,7 +109,7 @@ function extractAdfText(node: Record<string, unknown>): string {
   return text + (blockTypes.has(node.type as string) ? "\n" : "");
 }
 
-function verifySignature(
+export function verifySignature(
   rawBody: string,
   signature: string | undefined,
   secret: string

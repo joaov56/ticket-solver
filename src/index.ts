@@ -1,19 +1,8 @@
 import "dotenv/config";
-import Fastify from "fastify";
-import rawBody from "fastify-raw-body";
 import { config } from "./config.js";
-import { webhookRoutes } from "./routes/webhook.js";
+import { createApp } from "./app.js";
 
-const app = Fastify({ logger: true });
-
-// Store raw body for webhook signature verification
-await app.register(rawBody, { field: "rawBody", global: true, encoding: "utf8" });
-
-app.get("/health", async () => {
-  return { status: "ok", timestamp: new Date().toISOString() };
-});
-
-app.register(webhookRoutes, { prefix: "/webhook" });
+const app = await createApp();
 
 try {
   await app.listen({ port: config.port, host: "0.0.0.0" });
